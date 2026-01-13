@@ -1,0 +1,34 @@
+{
+  "name": "onetick-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP (Model Context Protocol) server for OneTick Cloud REST API - Financial time-series data access",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "onetick-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "onetick",
+    "financial-data",
+    "time-series",
+    "tick-data",
+    "market-data",
+    "trading",
+    "quotes",
+    "trades"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "undici": "^7.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
