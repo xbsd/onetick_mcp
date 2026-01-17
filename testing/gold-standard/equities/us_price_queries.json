@@ -1,0 +1,637 @@
+{
+  "category": "US Equities - Price Queries",
+  "database": "US_COMP_SAMPLE",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "EQ_US_PRICE_001",
+      "description": "Get Apple trades for 30-minute window",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE", "COND", "TICKER"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Apple's stock price on January 3rd, 2024 around 2:30 PM Eastern time?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "I'm reviewing our trading activity - can you show me how AAPL traded between 2:30 and 3 PM on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Apple trades from early afternoon on Jan 3, 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our execution analysis, pull Apple's trade data for the 2:30-3:00 PM window on the third of January 2024",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_002",
+      "description": "Get Microsoft opening trades",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:35:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE", "COND"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What happened to Microsoft stock right at market open on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me MSFT's first trades when the market opened on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get me Microsoft trading activity from the opening bell on January 3rd last year",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "I need to analyze Microsoft's opening auction - can you pull the first 5 minutes of trading on 2024-01-03?",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_003",
+      "description": "Get Google daily OHLCV data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "GOOGL",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What were Google's opening and closing prices on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "I need the daily summary for GOOGL on Jan 3, 2024 - open, high, low, close, and volume",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did Alphabet stock perform on January 3rd 2024? Give me the daily bar",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the daily performance report, get Google's OHLCV data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_004",
+      "description": "Get Amazon quote data (bid/ask)",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AMZN",
+          "startTime": "2024-01-03T15:00:00Z",
+          "endTime": "2024-01-03T15:30:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "BID_SIZE", "ASK_SIZE", "SPREAD", "MID"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the bid-ask spread for Amazon stock on January 3rd, 2024 around 3 PM?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the quote data for AMZN - I need to see bid and ask prices from the afternoon session on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Amazon's bid/ask quotes from mid-afternoon January 3rd 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For liquidity analysis, pull Amazon's quote updates between 3:00 and 3:30 PM on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_005",
+      "description": "Get Tesla NBBO data",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_nbbo",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "TSLA",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["BEST_BID", "BEST_ASK", "BEST_BID_SIZE", "BEST_ASK_SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the national best bid and offer for Tesla stock at market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "I'm analyzing best execution - show me the NBBO for TSLA from the first 30 minutes of trading on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Tesla's best bid/ask from all exchanges right after the open on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our best execution report, I need Tesla's consolidated best bid/offer data from market open on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_006",
+      "description": "Compare prices across multiple stocks",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL|MSFT|GOOGL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:35:00Z",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "TICKER"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Apple, Microsoft, and Google trade at market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Compare the opening trades for AAPL, MSFT, and GOOGL on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me opening trades for the big tech names - Apple, Microsoft, Google - on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our tech sector analysis, pull the opening trade data for Apple, Microsoft, and Alphabet on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_007",
+      "description": "Get trade bars (1-minute aggregated)",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:30:00Z",
+          "limit": 60
+        }
+      },
+      "expected_fields": ["FIRST", "HIGH", "LOW", "LAST", "VWAP", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What were Apple's minute-by-minute prices for the first hour of trading on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get me 1-minute OHLCV bars for AAPL from 9:30 AM to 10:30 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show Apple's intraday bars for the morning session on January 3rd 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For intraday analysis, I need Apple's aggregated trade bars with VWAP for the first hour of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_008",
+      "description": "Get JPMorgan bank stock trades",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "JPM",
+          "startTime": "2024-01-03T16:00:00Z",
+          "endTime": "2024-01-03T17:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did JPMorgan stock trade during the lunch hour on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me JPM trading activity between 11 AM and noon Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get JP Morgan trades from midday on January 3rd",
+          "precision": "low"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our banking sector review, pull JPMorgan Chase trade data for the 11-12 PM window on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_009",
+      "description": "Get Bank of America quote data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "BAC",
+          "startTime": "2024-01-03T19:00:00Z",
+          "endTime": "2024-01-03T20:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the bid-ask spread for Bank of America in the afternoon on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me BAC quote data from 2-3 PM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Bank of America's bid/ask from afternoon trading on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For liquidity analysis, I need Bank of America's quote data with spreads from 2024-01-03 afternoon session",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_010",
+      "description": "Get Netflix closing trades",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "NFLX",
+          "startTime": "2024-01-03T20:55:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "COND"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Netflix's closing price on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me NFLX trades from the last 5 minutes before market close on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Netflix's final trades of the day on January 3rd 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our closing auction analysis, pull Netflix trading activity in the final 5 minutes of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_011",
+      "description": "Get META daily price bar",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "META",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Meta's stock performance on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get the daily OHLCV bar for META on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did Facebook (Meta) do on January 3rd? Give me open, high, low, close",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the daily summary report, I need Meta Platforms' price data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_012",
+      "description": "Get NVIDIA trades with high volume",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "NVDA",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T16:00:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How actively did NVIDIA trade in the first 90 minutes on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me NVDA trade executions from 9:30 to 11 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get NVIDIA morning trades on January 3rd - I want to see the trading activity",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our semiconductor sector analysis, pull NVIDIA's trade data for the first 90 minutes of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_013",
+      "description": "Get AMD vs Intel comparison",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "AMD",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did AMD stock perform on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AMD's daily price data - open, high, low, close - for Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Advanced Micro Devices' trading range on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the chip sector comparison, I need AMD's OHLCV data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_014",
+      "description": "Get Berkshire Hathaway quote data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "BRK.B",
+          "startTime": "2024-01-03T17:00:00Z",
+          "endTime": "2024-01-03T18:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "BID_SIZE", "ASK_SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Berkshire Hathaway's bid-ask during midday trading on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me BRK.B quotes from noon to 1 PM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Berkshire B shares quote data from lunchtime on January 3rd",
+          "precision": "low"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our large-cap analysis, pull Berkshire Hathaway Class B quote data for the midday session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_PRICE_015",
+      "description": "Get Visa payment stock trades",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "V",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:00:00Z",
+          "limit": 15
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Visa stock open on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me V trades from the first 30 minutes after market open on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Visa's opening trades on January 3rd - the first half hour",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our payments sector analysis, I need Visa's opening trade data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

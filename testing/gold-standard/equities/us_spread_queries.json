@@ -1,0 +1,429 @@
+{
+  "category": "US Equities - Spread and Liquidity Queries",
+  "database": "US_COMP_SAMPLE",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "EQ_US_SPR_001",
+      "description": "Get bid-ask spread at market open",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:35:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD", "MID"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Apple's bid-ask spread at market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me AAPL's quote spread from 9:30-9:35 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How tight was Apple's spread at the open on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our market quality analysis, get Apple's bid-ask spread data from the opening minutes of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_002",
+      "description": "Get NBBO for spread analysis",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_nbbo",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-03T15:00:00Z",
+          "endTime": "2024-01-03T15:30:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["BEST_BID", "BEST_ASK", "BEST_BID_SIZE", "BEST_ASK_SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the national best bid and offer for Microsoft mid-morning on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get MSFT's NBBO data from 10:00 to 10:30 AM on Jan 3, 2024 to analyze spread across exchanges",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me the best bid and ask for Microsoft from all venues on January 3rd morning",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our best execution report, I need Microsoft's consolidated NBBO for the mid-morning session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_003",
+      "description": "Compare spreads across multiple stocks",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL|MSFT|GOOGL",
+          "startTime": "2024-01-03T17:00:00Z",
+          "endTime": "2024-01-03T17:05:00Z",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Which stock had the tightest spread - Apple, Microsoft, or Google - around noon on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Compare AAPL, MSFT, and GOOGL spreads from 12:00-12:05 PM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get bid-ask spreads for the big tech stocks around midday on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our liquidity comparison, pull quote spreads for Apple, Microsoft, and Alphabet at noon on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_004",
+      "description": "Get order book depth (Level 2)",
+      "complexity": "complex",
+      "technical_query": {
+        "tool": "get_book_depth",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T16:00:00Z",
+          "endTime": "2024-01-03T16:01:00Z",
+          "maxLevels": 5,
+          "limit": 50
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "LEVEL", "BUY_SELL_FLAG"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What did Apple's order book look like at 11 AM on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me AAPL's Level 2 order book data - bid and ask depth for 5 levels - from 11:00-11:01 AM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Apple's book depth from the morning of January 3rd - I want to see how deep the market was",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our market microstructure analysis, pull Apple's order book depth data for 2024-01-03 late morning",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_005",
+      "description": "Get quote bar aggregated spreads",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quote_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "TSLA",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T16:30:00Z",
+          "limit": 120
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Tesla's bid-ask spread change during the first two hours of trading on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get TSLA's aggregated quote data with spreads from 9:30 AM to 11:30 AM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Tesla's spread pattern during the morning session on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our spread analysis, pull Tesla's quote bars with time-weighted spreads for the morning of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_006",
+      "description": "Get wide format book depth",
+      "complexity": "complex",
+      "technical_query": {
+        "tool": "get_book_depth_wide",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "NVDA",
+          "startTime": "2024-01-03T15:00:00Z",
+          "endTime": "2024-01-03T15:01:00Z",
+          "maxLevels": 5,
+          "limit": 10
+        }
+      },
+      "expected_fields": ["BID_PRICE_1", "BID_SIZE_1", "ASK_PRICE_1", "ASK_SIZE_1"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was NVIDIA's order book depth at 10 AM on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get NVDA's full book depth in wide format - show me all bid/ask levels side by side for Jan 3, 2024 at 10 AM",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me NVIDIA's Level 2 market data from mid-morning on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our liquidity analysis, I need NVIDIA's order book snapshot with 5 levels of depth from 2024-01-03 morning",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_007",
+      "description": "Analyze quote sizes for liquidity",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AMZN",
+          "startTime": "2024-01-03T18:00:00Z",
+          "endTime": "2024-01-03T18:30:00Z",
+          "limit": 100
+        }
+      },
+      "expected_fields": ["BID_SIZE", "ASK_SIZE", "BID_PRICE", "ASK_PRICE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How much liquidity was available in Amazon's quotes during the afternoon on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me AMZN's quote sizes from 1:00 to 1:30 PM on Jan 3, 2024 to analyze available liquidity",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How deep was Amazon's market in the afternoon? Show me the quote sizes on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our execution planning, get Amazon's bid/ask sizes for the early afternoon session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_008",
+      "description": "Get spread during high volatility",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "META",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:40:00Z",
+          "limit": 100
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD", "MID"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How wide was Meta's spread at market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get META's quote spreads from the first 10 minutes of trading on Jan 3, 2024 to see opening volatility impact",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me how wide Facebook's spread got during the opening on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our market quality assessment, pull Meta's opening spread data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_009",
+      "description": "Get closing auction spread",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "JPM",
+          "startTime": "2024-01-03T20:55:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was JPMorgan's spread like going into the close on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me JPM's quote spreads from the last 5 minutes before close on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did JP Morgan's bid-ask look right before the closing bell on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our closing auction analysis, get JPMorgan's spread data from 3:55-4:00 PM on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_SPR_010",
+      "description": "Get mid-price for fair value",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "V",
+          "startTime": "2024-01-03T17:00:00Z",
+          "endTime": "2024-01-03T17:30:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["MID", "BID_PRICE", "ASK_PRICE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Visa's mid-price during the lunch hour on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get V's quote mid-prices from 12:00 to 12:30 PM on Jan 3, 2024 for fair value reference",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Visa's mid-price from around noon on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our pricing model, I need Visa's mid-quote data from the midday session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

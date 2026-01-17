@@ -1,0 +1,437 @@
+{
+  "category": "UK Equities - Price Queries",
+  "database": "LSE_SAMPLE",
+  "test_date_range": "2024-01-03",
+  "notes": "LSE trading hours are 08:00-16:30 London time (GMT)",
+  "tests": [
+    {
+      "test_id": "EQ_UK_PRICE_001",
+      "description": "Get Vodafone trades at London open",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "VOD",
+          "startTime": "2024-01-03T08:00:00Z",
+          "endTime": "2024-01-03T08:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Vodafone's stock price when the London market opened on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me VOD trades from the London Stock Exchange opening on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Vodafone's opening trades on the LSE on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our UK portfolio review, pull Vodafone's opening trade data from the LSE on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_002",
+      "description": "Get HSBC quote data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "HSBA",
+          "startTime": "2024-01-03T09:00:00Z",
+          "endTime": "2024-01-03T09:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "BID_SIZE", "ASK_SIZE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was HSBC's bid-ask spread in the morning on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get HSBA quotes from 9:00-9:30 AM London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me HSBC's bid and ask from the morning session on January 3rd UK time",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our banking sector analysis, pull HSBC's quote data from the London morning session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_003",
+      "description": "Get Vodafone OHLCV daily bar",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbol": "VOD",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What were Vodafone's opening and closing prices on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get VOD's daily OHLCV bar for Jan 3, 2024 from the London Stock Exchange",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did Vodafone trade on January 3rd? Give me the daily bar",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the UK equities daily report, get Vodafone's OHLCV data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_004",
+      "description": "Get BP oil company trades",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "BP",
+          "startTime": "2024-01-03T10:00:00Z",
+          "endTime": "2024-01-03T10:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was BP's stock price mid-morning on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me BP trades from 10:00-10:30 AM London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get BP's trading data from the mid-morning session on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our energy sector review, pull BP's trade data from the LSE morning session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_005",
+      "description": "Get Rio Tinto mining company data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "RIO",
+          "startTime": "2024-01-03T11:00:00Z",
+          "endTime": "2024-01-03T11:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE", "SPREAD"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Rio Tinto's bid-ask spread around midday on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get RIO quotes from 11:00-11:30 AM London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Rio Tinto's bid and ask from late morning on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our mining sector analysis, pull Rio Tinto's quote data from the LSE on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_006",
+      "description": "Get GSK pharmaceutical data",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "GSK",
+          "startTime": "2024-01-03T12:00:00Z",
+          "endTime": "2024-01-03T12:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did GlaxoSmithKline trade around noon on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get GSK trades from 12:00-12:30 PM London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me GSK's trading activity from lunchtime on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our pharma sector review, pull GSK's trade data from the midday session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_007",
+      "description": "Get trade bars for Vodafone",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "VOD",
+          "startTime": "2024-01-03T08:00:00Z",
+          "endTime": "2024-01-03T12:00:00Z",
+          "timezone": "Europe/London",
+          "limit": 240
+        }
+      },
+      "expected_fields": ["FIRST", "HIGH", "LOW", "LAST", "VWAP", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Vodafone's intraday price pattern during the morning on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get VOD's 1-minute trade bars from 8 AM to noon London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Vodafone's intraday bars for the morning session on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our intraday analysis, pull Vodafone's aggregated trade bars from the LSE morning on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_008",
+      "description": "Get book depth for HSBC",
+      "complexity": "complex",
+      "technical_query": {
+        "tool": "get_book_depth",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "HSBA",
+          "startTime": "2024-01-03T10:00:00Z",
+          "endTime": "2024-01-03T10:01:00Z",
+          "timezone": "Europe/London",
+          "maxLevels": 5,
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "LEVEL", "BUY_SELL_FLAG"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What did HSBC's order book look like at 10 AM London time on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me HSBA's Level 2 order book depth from 10:00-10:01 AM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get HSBC's book depth from mid-morning on January 3rd - show me the market depth",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our liquidity analysis, pull HSBC's order book data with 5 levels from the LSE on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_009",
+      "description": "Get multiple UK stocks comparison",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbol": "HSBA",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was HSBC's daily performance on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get HSBA's OHLCV daily bar for Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did HSBC do on January 3rd? Give me the daily summary",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the UK banking summary, get HSBC's daily OHLCV for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_UK_PRICE_010",
+      "description": "Get closing auction data",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "VOD",
+          "startTime": "2024-01-03T16:25:00Z",
+          "endTime": "2024-01-03T16:35:00Z",
+          "timezone": "Europe/London",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "COND"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Vodafone's closing price on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get VOD's closing auction trades from 4:25-4:35 PM London time on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Vodafone's final trades of the day on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our closing auction analysis, pull Vodafone's end-of-day trading data from 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "category": "Cross-Market and Time-Based Queries",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "CROSS_MKT_001",
+      "description": "Compare US and UK bank stocks at overlap time",
+      "complexity": "complex",
+      "notes": "US market opens at 14:30 UTC, LSE closes at 16:30 UTC - overlap period",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "JPM",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T16:30:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["BID_PRICE", "ASK_PRICE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did JPMorgan trade during the overlap window when both US and UK markets were open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get JPM quotes from 9:30 AM to 11:30 AM Eastern on Jan 3, 2024 - the period when London is still open",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me JP Morgan during the US-UK overlap time on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our cross-market analysis, get JPMorgan's quote data during the transatlantic trading overlap on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_002",
+      "description": "Get early morning UK data before US opens",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "HSBA",
+          "startTime": "2024-01-03T08:00:00Z",
+          "endTime": "2024-01-03T14:00:00Z",
+          "timezone": "Europe/London",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did HSBC trade in London before the US market opened on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get HSBA trades from 8 AM to 2 PM London time on Jan 3, 2024 - before NYSE opens",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me HSBC's morning trading on January 3rd before the US wakes up",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our pre-US session analysis, get HSBC's London trading before US market open on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_003",
+      "description": "Compare tech stock at specific time",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T18:00:00Z",
+          "endTime": "2024-01-03T18:30:00Z",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How was Apple trading at 1 PM Eastern on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AAPL trades from 1:00-1:30 PM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Apple trading during lunchtime Eastern time on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our execution timing analysis, get Apple's trade data from early afternoon Eastern on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_004",
+      "description": "Get UK close when US is open",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "VOD",
+          "startTime": "2024-01-03T16:00:00Z",
+          "endTime": "2024-01-03T16:35:00Z",
+          "timezone": "Europe/London",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Vodafone close on the LSE while the US market was still trading on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get VOD's closing auction on Jan 3, 2024 - the 4-4:35 PM London time period",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Vodafone's UK close on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our end-of-day UK analysis, get Vodafone's LSE closing data while US is still open on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_005",
+      "description": "Morning session first trade",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "GOOGL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:31:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "COND"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Google's first trade of the day on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get GOOGL's opening trade at 9:30 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Alphabet's first trade on January 3rd right at the open",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our opening analysis, get Google's first trade execution of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_006",
+      "description": "Last trade before close",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-03T20:59:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "COND"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Microsoft's last trade on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get MSFT's final minute of trading on Jan 3, 2024 - 3:59-4:00 PM Eastern",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Microsoft's closing trades on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our closing analysis, get Microsoft's last trades of the day on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_007",
+      "description": "Timezone-specific query (New York time)",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "TSLA",
+          "startTime": "2024-01-03T10:00:00-05:00",
+          "endTime": "2024-01-03T10:30:00-05:00",
+          "timezone": "America/New_York",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Tesla trade between 10:00 and 10:30 AM New York time on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get TSLA trades from 10-10:30 AM Eastern on Jan 3, 2024 using New York timezone",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Tesla trading around 10 AM Eastern on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our US desk, get Tesla's trade data for 10:00-10:30 AM ET on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_008",
+      "description": "Timezone-specific query (London time)",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "symbols": "BP",
+          "startTime": "2024-01-03T10:00:00Z",
+          "endTime": "2024-01-03T10:30:00Z",
+          "timezone": "Europe/London",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did BP trade between 10:00 and 10:30 AM London time on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get BP trades from 10-10:30 AM GMT on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me BP trading mid-morning London time on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our London desk, get BP's trade data for 10:00-10:30 UK time on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_009",
+      "description": "Full trading day comparison",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "NVDA",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was NVIDIA's full day performance on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get NVDA's daily summary - open, high, low, close, volume - for Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How did NVIDIA do for the whole day on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our daily recap, get NVIDIA's complete OHLCV bar for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "CROSS_MKT_010",
+      "description": "After hours indication (if available)",
+      "complexity": "complex",
+      "technical_query": {
+        "tool": "get_indicative_data",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T13:00:00Z",
+          "endTime": "2024-01-03T14:30:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["PRICE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Was there any pre-market pricing for Apple before the open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AAPL's pre-market indicative prices from 8-9:30 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Apple's pre-market activity on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our pre-market analysis, get Apple's indicative pricing before the open on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

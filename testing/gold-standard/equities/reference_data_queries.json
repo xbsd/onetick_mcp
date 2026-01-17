@@ -1,0 +1,582 @@
+{
+  "category": "Reference Data and Discovery Queries",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "REF_DATA_001",
+      "description": "List available databases",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_databases",
+        "parameters": {
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z"
+        }
+      },
+      "expected_fields": ["DB_NAME", "DB_TYPE", "EXCHANGE", "COUNTRY"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What market databases are available in OneTick?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me all the exchanges and markets I can query for data",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What data sources do you have? List all the databases",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our data inventory, list all available market databases with their descriptions",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_002",
+      "description": "List entitled databases",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_entitled_databases",
+        "parameters": {
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z"
+        }
+      },
+      "expected_fields": ["DB_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Which databases do I have access to?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me my data entitlements - what markets can I query?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What data am I entitled to? List my subscriptions",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For compliance purposes, show me all databases I have permissions to access",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_003",
+      "description": "Search for symbols in US database",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "search_symbols",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "mask": "A",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["SYMBOL_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What US stocks are available that start with the letter A?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Search for symbols starting with A in the US equity sample database",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me US stocks beginning with A - like Apple, Amazon, etc.",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our symbol lookup, find all tickers starting with A in the US sample data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_004",
+      "description": "Search for tech symbols",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "search_symbols",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "mask": "M",
+          "limit": 20
+        }
+      },
+      "expected_fields": ["SYMBOL_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What US stocks start with M?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Find symbols beginning with M in the US equity database - looking for Microsoft, Meta, etc.",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Search for US stocks starting with M",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our portfolio, search for available symbols starting with M in US equities",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_005",
+      "description": "Get tick types for US database",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_tick_types",
+        "parameters": {
+          "database": "US_COMP_SAMPLE"
+        }
+      },
+      "expected_fields": ["TICK_TYPE_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What types of data are available for US equities?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me what tick types are in the US_COMP_SAMPLE database",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What kind of data can I get for US stocks? Trades? Quotes? NBBO?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our data catalog, list all available tick types for US equity data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_006",
+      "description": "Get tick types for UK database",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_tick_types",
+        "parameters": {
+          "database": "LSE_SAMPLE"
+        }
+      },
+      "expected_fields": ["TICK_TYPE_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What types of data are available for London Stock Exchange?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me what data types are in the LSE_SAMPLE database",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What kind of UK equity data is available? Trades, quotes, order book?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our UK data analysis, list all available tick types for LSE data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_007",
+      "description": "List available timezones",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_timezones",
+        "parameters": {}
+      },
+      "expected_fields": ["TIME_ZONE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What timezones can I use when querying data?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the list of supported timezones for data queries",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What timezone options do you support?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our global trading desk, list all available timezone options for queries",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_008",
+      "description": "List symbologies",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_symbologies",
+        "parameters": {}
+      },
+      "expected_fields": ["SYMBOLOGY", "DESCRIPTION"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What types of security identifiers are supported?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the available symbology types - ISIN, CUSIP, SEDOL, etc.",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Can I look up stocks by ISIN or CUSIP? What identifier types work?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our security master integration, list all supported symbology types",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_009",
+      "description": "Get trading hours for US markets",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trading_hours",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z"
+        }
+      },
+      "expected_fields": ["OPEN_TIME", "CLOSE_TIME", "TIMEZONE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What are the trading hours for US stock markets?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me when the US equity markets open and close on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "When does the US stock market open and close?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our trading schedule, get the US market trading hours for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_010",
+      "description": "Get market calendar",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_market_calendar",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "startTime": "2024-01-01T00:00:00Z",
+          "endTime": "2024-01-31T00:00:00Z"
+        }
+      },
+      "expected_fields": ["DATE", "STATUS"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Which days was the US market closed in January 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the US market calendar for January 2024 - trading days and holidays",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "When were the market holidays in January 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our trading calendar, get the US market schedule for January 2024",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_011",
+      "description": "Get databases for MIC code",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_databases_for_mic",
+        "parameters": {
+          "mic": "XLON"
+        }
+      },
+      "expected_fields": ["DB_NAME", "EXCHANGE", "MIC"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What databases cover the London Stock Exchange?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Find databases for MIC code XLON",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Which data sources have LSE data?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our UK coverage, list all databases that include London Stock Exchange data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_012",
+      "description": "Search UK symbols",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "search_symbols",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "mask": "V",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["SYMBOL_NAME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What UK stocks start with V in the sample data?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Search for symbols starting with V in the LSE sample database - looking for Vodafone",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Find UK stocks beginning with V",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our UK watchlist, search for tickers starting with V in LSE data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_013",
+      "description": "List futures products",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_futures_products",
+        "parameters": {}
+      },
+      "expected_fields": ["PRODUCT_CODE", "DESCRIPTION", "SECTOR", "EXCHANGE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What futures products are available?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the list of available futures contracts with their exchanges",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What futures can I get data for? Oil, gold, S&P, etc.?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our derivatives desk, list all available futures products",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_014",
+      "description": "Get field definitions",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "list_field_definitions",
+        "parameters": {}
+      },
+      "expected_fields": ["FIELD", "TICK_TYPE", "DESCRIPTION"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What data fields are available in the market data?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me all the field definitions - PRICE, SIZE, BID, ASK, etc.",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What fields can I get in the data? List them all",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our data dictionary, list all available field definitions by tick type",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "REF_DATA_015",
+      "description": "Get trading hours for LSE",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trading_hours",
+        "parameters": {
+          "database": "LSE_SAMPLE",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z"
+        }
+      },
+      "expected_fields": ["OPEN_TIME", "CLOSE_TIME", "TIMEZONE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What are the trading hours for the London Stock Exchange?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me when the LSE opens and closes on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "When does the UK market open and close?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our European trading desk, get London market hours for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

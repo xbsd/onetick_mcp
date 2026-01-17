@@ -1,0 +1,434 @@
+{
+  "category": "US Equities - Volume Queries",
+  "database": "US_COMP_SAMPLE",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "EQ_US_VOL_001",
+      "description": "Get Apple trading volume at open",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:35:00Z",
+          "limit": 100
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "analysis_note": "Sum SIZE field to get total volume",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Apple's trading volume in the first 5 minutes of January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "I need to analyze opening volume - show me all AAPL trades from 9:30-9:35 AM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How much Apple stock traded right at the open on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our liquidity report, get Apple's trade volume data for the opening 5 minutes of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_002",
+      "description": "Get daily volume summary via trade bars",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 500
+        }
+      },
+      "expected_fields": ["VOLUME", "TRADE_TICK_COUNT", "VWAP"],
+      "analysis_note": "Sum VOLUME across all bars for total daily volume",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Microsoft's total trading volume on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get MSFT's volume breakdown by minute for the full trading day on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How many Microsoft shares changed hands on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For the daily activity report, I need Microsoft's volume data with trade counts for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_003",
+      "description": "Get OHLCV for volume analysis",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "TSLA",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["VOLUME", "CLOSE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Tesla's daily volume on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get TSLA's daily trading volume along with the closing price for Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How many Tesla shares were traded on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our volume analysis, pull Tesla's OHLCV data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_004",
+      "description": "Compare volume across multiple stocks",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "NVDA",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was NVIDIA's trading volume on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me NVDA's daily volume for Jan 3, 2024 to compare with other chip stocks",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How active was NVIDIA on January 3rd? Give me the volume",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our AI chip sector comparison, get NVIDIA's volume data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_005",
+      "description": "Get trade count and average size",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AMZN",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:30:00Z",
+          "limit": 60
+        }
+      },
+      "expected_fields": ["VOLUME", "TRADE_TICK_COUNT"],
+      "analysis_note": "Calculate average trade size = VOLUME / TRADE_TICK_COUNT",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How many individual trades happened in Amazon stock during the first hour on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AMZN's trade count and volume for the first hour of trading on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Amazon's trading activity - how many trades in the morning of January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our trade size analysis, I need Amazon's tick count and volume data for the opening hour of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_006",
+      "description": "Get hourly volume breakdown",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "META",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 500
+        }
+      },
+      "expected_fields": ["VOLUME", "FIRST_TIME", "LAST_TIME"],
+      "analysis_note": "Group by hour to see volume distribution across trading day",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How was Meta's trading volume distributed throughout January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me META's volume by time period for the full trading day on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Facebook's intraday volume pattern on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our intraday volume analysis, I need Meta's trade bars for the full day on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_007",
+      "description": "Get closing volume spike analysis",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "JPM",
+          "startTime": "2024-01-03T20:50:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 100
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "COND"],
+      "analysis_note": "Look for closing auction trades with large SIZE values",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the trading activity like for JPMorgan in the last 10 minutes of January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me JPM's closing auction volume - trades from 3:50-4:00 PM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "How heavy was JP Morgan trading into the close on January 3rd?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our closing auction analysis, get JPMorgan's trade data for the final 10 minutes of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_008",
+      "description": "Get quote size analysis (bid/ask depth)",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_quotes",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "GOOGL",
+          "startTime": "2024-01-03T16:00:00Z",
+          "endTime": "2024-01-03T16:30:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["BID_SIZE", "ASK_SIZE", "BID_PRICE", "ASK_PRICE"],
+      "analysis_note": "Analyze size imbalance (BID_SIZE vs ASK_SIZE)",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the order size at the best bid and ask for Google during midday on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get GOOGL's quote sizes - I want to see the bid/ask depth from 11 AM to 11:30 AM on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me how much size was sitting on the bid and ask for Alphabet during lunch on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our liquidity analysis, pull Google's quote size data for the midday session on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_009",
+      "description": "Get volume by exchange breakdown",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T15:00:00Z",
+          "endTime": "2024-01-03T16:00:00Z",
+          "limit": 200
+        }
+      },
+      "expected_fields": ["SIZE", "EXCHANGE"],
+      "analysis_note": "Group by EXCHANGE to see volume distribution across venues",
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Which exchanges had the most Apple trading volume on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me AAPL trades with exchange codes from 10-11 AM on Jan 3, 2024 to analyze venue distribution",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Get Apple's trading data with venue info from the morning of January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our venue analysis, I need Apple's trade data broken down by exchange for the morning session of 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EQ_US_VOL_010",
+      "description": "Get VWAP data from trade bars",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trade_bars",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 500
+        }
+      },
+      "expected_fields": ["VWAP", "VOLUME", "FIRST", "LAST"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Microsoft's VWAP on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get MSFT's volume-weighted average price for the full day on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Microsoft's VWAP from January 3rd - I need it for execution analysis",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our TCA report, pull Microsoft's VWAP data with volume for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}

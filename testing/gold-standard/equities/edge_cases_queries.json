@@ -1,0 +1,511 @@
+{
+  "category": "Edge Cases and Complex Queries",
+  "test_date_range": "2024-01-03",
+  "tests": [
+    {
+      "test_id": "EDGE_001",
+      "description": "Query with invalid symbol (error handling)",
+      "complexity": "simple",
+      "expected_behavior": "Should return empty result or error message",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "INVALID_SYMBOL_XYZ",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": [],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the price of INVALID_SYMBOL_XYZ on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get trades for a non-existent ticker XYZ123 from Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me FAKESYMBOL trading on January 3rd",
+          "precision": "low"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Pull data for a symbol that doesn't exist to test error handling",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_002",
+      "description": "Query weekend date (no data expected)",
+      "complexity": "simple",
+      "expected_behavior": "Should return empty result - markets closed",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-06T14:30:00Z",
+          "endTime": "2024-01-06T21:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": [],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Apple's stock price on Saturday January 6th, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AAPL trades from the weekend - January 6, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Apple trading on the weekend in January 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Pull Apple's data for Saturday January 6, 2024 to confirm no trading data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_003",
+      "description": "Query holiday date (New Year's Day)",
+      "complexity": "simple",
+      "expected_behavior": "Should return empty result - markets closed",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "MSFT",
+          "startTime": "2024-01-01T14:30:00Z",
+          "endTime": "2024-01-01T21:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": [],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Did Microsoft trade on New Year's Day 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get MSFT trades from January 1, 2024 - New Year's Day",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Microsoft on January 1st 2024",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Check if there was any trading activity for Microsoft on the New Year's holiday",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_004",
+      "description": "Query with very small time window",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:30:01Z",
+          "limit": 100
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What Apple trades happened in the first second of market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AAPL trades from exactly 9:30:00 to 9:30:01 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me what happened in Apple during the very first second of trading on January 3rd",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our microsecond analysis, get Apple's trades in the first second of 2024-01-03 opening",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_005",
+      "description": "Query with limit of 1",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "GOOGL",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T21:00:00Z",
+          "limit": 1
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was Google's very first trade on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get just one GOOGL trade from Jan 3, 2024 - the first one of the day",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me the first trade only for Alphabet on January 3rd",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our opening print analysis, get Google's first trade on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_006",
+      "description": "Query multiple symbols with varied activity",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "AAPL|MSFT|GOOGL|AMZN|META",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T14:31:00Z",
+          "limit": 50
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE", "TICKER"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did the five biggest tech stocks open on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get opening trades for AAPL, MSFT, GOOGL, AMZN, and META from Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me how the FAANG stocks opened on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our tech sector analysis, get opening minute trades for the top 5 tech stocks on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_007",
+      "description": "Query with mixed case symbol",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "aapl",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:00:00Z",
+          "limit": 10
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was the price of aapl (lowercase) on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get trades for 'aapl' using lowercase on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me aapl trading on January 3rd - I typed it in lowercase",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Test case sensitivity by querying aapl in lowercase for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_008",
+      "description": "Query outside market hours",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "TSLA",
+          "startTime": "2024-01-03T05:00:00Z",
+          "endTime": "2024-01-03T10:00:00Z",
+          "limit": 20
+        }
+      },
+      "expected_fields": [],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "Was Tesla trading at 5 AM UTC on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get TSLA trades from midnight to 5 AM Eastern on Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Tesla trading in the middle of the night on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Check for any overnight trading activity in Tesla on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_009",
+      "description": "Query with date only (no time)",
+      "complexity": "simple",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "AMD",
+          "startTime": "2024-01-03",
+          "endTime": "2024-01-04",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What was AMD's price on January 3, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get AMD's OHLCV for January 3, 2024 without specifying exact times",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me AMD on January 3rd",
+          "precision": "low"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "Get AMD's daily data for the 3rd of January 2024",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_010",
+      "description": "Query database with specific security type",
+      "complexity": "moderate",
+      "technical_query": {
+        "tool": "get_security_types",
+        "parameters": {
+          "database": "US_COMP_SAMPLE"
+        }
+      },
+      "expected_fields": ["SECURITY_TYPE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "What types of securities are in the US equity database?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Show me the security types available in US_COMP_SAMPLE",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "What kinds of US securities can I query?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our asset classification, list the security types in the US equity data",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_011",
+      "description": "Query with ambiguous company name",
+      "complexity": "complex",
+      "notes": "Tests natural language understanding of company names",
+      "technical_query": {
+        "tool": "get_ohlcv",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbol": "META",
+          "startTime": "2024-01-03T00:00:00Z",
+          "endTime": "2024-01-04T00:00:00Z",
+          "limit": 5
+        }
+      },
+      "expected_fields": ["OPEN", "HIGH", "LOW", "CLOSE", "VOLUME"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did Facebook stock perform on January 3rd, 2024?",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get the daily bar for Meta (formerly Facebook) for Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me Zuckerberg's company stock on January 3rd",
+          "precision": "low"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our social media sector analysis, get Meta Platforms data for 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    },
+    {
+      "test_id": "EDGE_012",
+      "description": "Query with relative time reference",
+      "complexity": "complex",
+      "notes": "Tests understanding of natural time references",
+      "technical_query": {
+        "tool": "get_trades",
+        "parameters": {
+          "database": "US_COMP_SAMPLE",
+          "symbols": "NVDA",
+          "startTime": "2024-01-03T14:30:00Z",
+          "endTime": "2024-01-03T15:30:00Z",
+          "limit": 30
+        }
+      },
+      "expected_fields": ["PRICE", "SIZE"],
+      "natural_language_prompts": [
+        {
+          "prompt_id": "v1",
+          "style": "direct_question",
+          "prompt": "How did NVIDIA trade during the first hour after market open on January 3rd, 2024?",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v2",
+          "style": "contextual_request",
+          "prompt": "Get NVDA's opening hour trades from Jan 3, 2024",
+          "precision": "high"
+        },
+        {
+          "prompt_id": "v3",
+          "style": "informal",
+          "prompt": "Show me NVIDIA's morning session - first 60 minutes on January 3rd",
+          "precision": "medium"
+        },
+        {
+          "prompt_id": "v4",
+          "style": "business_context",
+          "prompt": "For our opening analysis, get NVIDIA trades for the hour post-market-open on 2024-01-03",
+          "precision": "high"
+        }
+      ]
+    }
+  ]
+}
